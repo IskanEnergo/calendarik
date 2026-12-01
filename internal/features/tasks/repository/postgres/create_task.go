@@ -48,7 +48,7 @@ func (r *TasksRepository) CreateTask(ctx context.Context, task domain.Task) (dom
 			return domain.Task{}, fmt.Errorf(
 				"%v: user with `id`= `%d`: %w",
 				err,
-				taskModel.AuthorUserID, core_errors.ErrNotFound,
+				task.AuthorUserID, core_errors.ErrNotFound,
 			)
 		}
 
